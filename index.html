@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShikshaGuru - Class 7 Nepal Complete Syllabus</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- ES Module Import Map for React & Lucide Icons -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.263.1"
+      }
+    }
+  </script>
+  
+  <!-- Babel Standalone to compile JSX inside the browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased overflow-hidden">
+  <div id="root"></div>
+
+  <script type="text/babel" data-type="module">
+    import React, { useState } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { 
+      Home, Bot, Users, Award, Flame, Clock, Send, ChevronRight, BookOpen, Video, X, PhoneOff
+    } from 'lucide-react';
+
+    // --- FULL NEPAL CLASS 7 CURRICULUM (ALL CHAPTERS INCLUDED) ---
+    const EXACT_NEPAL_CURRICULUM = [
+      { 
+        period: 1, 
+        time: '10:00 AM - 10:45 AM', 
+        name: 'Nepali (नेपाली)', 
+        code: 'nepali',
+        icon: '🇳🇵',
+        color: 'bg-red-50 border-red-200 text-red-700',
+        chapters: [
+          'पाठ १: मेरो देश (कविता)',
+          'पाठ २: तिता बोली सच्चा गुण (कथा)',
+          'पाठ ३: स्वरोजगारको महत्त्व (संवाद)',
+          'पाठ ४: साहित्यकार भूपि शेरचन (जीवनी)',
+          'पाठ ५: स्वस्थ जीवनका लागि योग (निबन्ध)',
+          'पाठ ६: कर्तव्य (एकाङ्की)',
+          'पाठ ७: मेरो यात्रा (यात्रासंस्मरण)',
+          'पाठ ८: चित्र बोल्छ (चित्रकथा)',
+          'पाठ ९: नेपालमा पर्यटन (चिट्ठी)',
+          'पाठ १०: मेरो सपना (कविता)',
+          'पाठ ११: समयको महत्त्व (प्रबन्ध)',
+          'पाठ १२: आमाको माया (कथा)'
+        ]
+      },
+      { 
+        period: 2, 
+        time: '10:45 AM - 11:30 AM', 
+        name: 'Science & Tech (विज्ञान)', 
+        code: 'science',
+        icon: '🔬',
+        color: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+        chapters: [
+          'Unit 1: Scientific Learning (वैज्ञानिक सिकाइ)',
+          'Unit 2: Information & Communication Tech (सूचना तथा सञ्चार)',
+          'Unit 3: Living Things & Structure (जीव र तिनको बनावट)',
+          'Unit 4: Life Processes (जीवका प्रक्रियाहरू)',
+          'Unit 5: Matter (पदार्थ)',
+          'Unit 6: Force & Motion (बल र गति)',
+          'Unit 7: Energy in Daily Life (दैनिक जीवनमा ऊर्जा)',
+          'Unit 8: Electricity & Magnetism (विद्युत् र चुम्बकत्व)',
+          'Unit 9: Earth & Space (पृथ्वी र अन्तरिक्ष)'
+        ]
+      },
+      { 
+        period: 3, 
+        time: '11:30 AM - 12:15 PM', 
+        name: 'English', 
+        code: 'english',
+        icon: '📚',
+        color: 'bg-blue-50 border-blue-200 text-blue-700',
+        chapters: [
+          'Unit 1: Travel and Tourism (Booking Tickets)',
+          'Unit 2: Ethics and Values (Yaksha Questions)',
+          'Unit 3: Science and Innovation',
+          'Unit 4: Health and Fitness',
+          'Unit 5: Media and Communication',
+          'Unit 6: Work and Leisure',
+          'Unit 7: Environment and Ecology',
+          'Unit 8: Life and Living',
+          'Unit 9: Games and Sports',
+          'Unit 10: Art and Culture'
+        ]
+      },
+      { 
+        period: 4, 
+        time: '12:15 PM - 01:00 PM', 
+        name: 'Social Studies (सामाजिक)', 
+        code: 'social',
+        icon: '🌏',
+        color: 'bg-amber-50 border-amber-200 text-amber-700',
+        chapters: [
+          'एकाइ १: हामी र हाम्रो समाज',
+          'एकाइ २: सामाजिक मूल्य र मान्यता',
+          'एकाइ ३: सामाजिक समस्या, कुरीति र समाधान',
+          'एकाइ ४: नागरिक चेतना',
+          'एकाइ ५: हाम्रो भूगोल',
+          'एकाइ ६: हाम्रो विगत',
+          'एकाइ ७: हाम्रो आर्थिक क्रियाकलाप',
+          'एकाइ ८: अन्तराष्ट्रिय सम्बन्ध र समसामयिक विषय'
+        ]
+      },
+      { 
+        period: 'BREAK', 
+        time: '01:00 PM - 01:45 PM', 
+        name: 'Tiffin / Rest Break 🍱', 
+        code: 'break',
+        icon: '🥪',
+        isBreak: true,
+        color: 'bg-yellow-50 border-yellow-200 text-yellow-800',
+        chapters: []
+      },
+      { 
+        period: 5, 
+        time: '01:45 PM - 02:30 PM', 
+        name: 'HPE & Arts (स्वास्थ्य)', 
+        code: 'hpe',
+        icon: '🧘',
+        color: 'bg-purple-50 border-purple-200 text-purple-700',
+        chapters: [
+          'Unit 1: Human Body Systems (मानव शरीर)',
+          'Unit 2: Community Health (सामुदायिक स्वास्थ्य)',
+          'Unit 3: Nutrition and Balanced Diet (पोषण तथा आहार)',
+          'Unit 4: Diseases and Safety (रोग तथा सुरक्षा)',
+          'Unit 5: Physical Exercises and Games (व्यायाम तथा खेल)',
+          'Unit 6: Yoga and Meditation (योग तथा ध्यान)',
+          'Unit 7: Creative Arts and Music (सिर्जनात्मक कला)'
+        ]
+      },
+      { 
+        period: 6, 
+        time: '02:30 PM - 03:15 PM', 
+        name: 'Mathematics (गणित)', 
+        code: 'math',
+        icon: '📐',
+        color: 'bg-indigo-50 border-indigo-200 text-indigo-700',
+        chapters: [
+          'Lesson 1: Sets (समूह)',
+          'Lesson 2: Whole Numbers & Integers (पूर्णाङ्क सङ्ख्या)',
+          'Lesson 3: Rational Numbers (परिमेय सङ्ख्या)',
+          'Lesson 4: Fractions and Decimals (भिन्न र दशमलव)',
+          'Lesson 5: Ratio and Proportion (अनुपात र समानुपात)',
+          'Lesson 6: Percentage, Profit and Loss (प्रतिशत तथा नाफा/नोक्सान)',
+          'Lesson 7: Simple Interest (साधारण ब्याज)',
+          'Lesson 8: Algebraic Expressions (बीजीय व्यञ्जक)',
+          'Lesson 9: Equations & Inequalities (समीकरण र असमिका)',
+          'Lesson 10: Geometry - Lines & Angles (रेखा र कोण)',
+          'Lesson 11: Polygons & Triangles (बहुभुज र त्रिभुज)',
+          'Lesson 12: Perimeter, Area & Volume (क्षेत्रफल र आयतन)',
+          'Lesson 13: Statistics (तथ्याङ्कशास्त्र)'
+        ]
+      }
+    ];
+
+    const INITIAL_CLASSMATES = [
+      { id: 'sujata', name: 'Sujata Pokharel', username: 'Sujata_7B', avatar: '🌸' },
+      { id: 'bishal', name: 'Bishal Shrestha', username: 'Bishal_Lalitpur', avatar: '🏔️' }
+    ];
+
+    function App() {
+      const [currentView, setCurrentView] = useState('home');
+      const [user] = useState({ username: 'Aarav_7B', avatar: '🇳🇵', streak: 7, points: 1420 });
+      
+      const [selectedSubject, setSelectedSubject] = useState(EXACT_NEPAL_CURRICULUM[1]);
+      const [selectedChapter, setSelectedChapter] = useState(EXACT_NEPAL_CURRICULUM[1].chapters[0]);
+      
+      const [aiInput, setAiInput] = useState('');
+      const [aiMessages, setAiMessages] = useState([
+        { sender: 'bot', text: 'Namaste Aarav! I have loaded all chapters for Class 7 Nepal. Select any subject chapter and ask me questions!' }
+      ]);
+
+      const [activePeer, setActivePeer] = useState(INITIAL_CLASSMATES[0]);
+      const [peerInput, setPeerInput] = useState('');
+      const [peerMessages, setPeerMessages] = useState({
+        sujata: [{ sender: 'them', text: 'Did you solve Lesson 8 in Math (Algebraic Expressions)?' }],
+        bishal: [{ sender: 'them', text: 'Are you ready for tomorrow\'s Science test?' }]
+      });
+
+      const [isVideoCalling, setIsVideoCalling] = useState(false);
+
+      const handleSendAiMessage = (e) => {
+        e.preventDefault();
+        if (!aiInput.trim()) return;
+
+        const userText = aiInput;
+        setAiMessages(prev => [...prev, { sender: 'user', text: userText }]);
+        setAiInput('');
+
+        setTimeout(() => {
+          setAiMessages(prev => [
+            ...prev,
+            { 
+              sender: 'bot', 
+              text: `Here is the explanation for "${userText}" under ${selectedSubject.name} -> ${selectedChapter}: Focus on key definitions, practice examples, and end-of-chapter exercises!` 
+            }
+          ]);
+        }, 600);
+      };
+
+      const handleSendPeerMessage = (e) => {
+        e.preventDefault();
+        if (!peerInput.trim()) return;
+
+        setPeerMessages(prev => ({
+          ...prev,
+          [activePeer.id]: [...(prev[activePeer.id] || []), { sender: 'me', text: peerInput }]
+        }));
+        setPeerInput('');
+      };
+
+      return (
+        <div className="flex h-screen bg-slate-100 relative">
+          {/* Sidebar */}
+          <aside className="w-20 md:w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 shrink-0 shadow-xs">
+            <div>
+              <div className="flex items-center gap-3 mb-8 px-2">
+                <div className="w-10 h-10 bg-red-600 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-red-200">
+                  SG
+                </div>
+                <div className="hidden md:block">
+                  <h1 className="font-extrabold text-slate-800 text-base leading-none">ShikshaGuru</h1>
+                  <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Nepal Class 7</span>
+                </div>
+              </div>
+
+              <nav className="space-y-2">
+                <button 
+                  onClick={() => setCurrentView('home')} 
+                  className={`w-full flex items-center gap-3 p-3 rounded-2xl font-bold text-sm transition-all ${currentView === 'home' ? 'bg-red-50 text-red-600' : 'text-slate-500 hover:bg-slate-50'}`}
+                >
+                  <Home size={20} />
+                  <span className="hidden md:inline">Dashboard & Chapters</span>
+                </button>
+                <button 
+                  onClick={() => setCurrentView('ai')} 
+                  className={`w-full flex items-center gap-3 p-3 rounded-2xl font-bold text-sm transition-all ${currentView === 'ai' ? 'bg-red-50 text-red-600' : 'text-slate-500 hover:bg-slate-50'}`}
+                >
+                  <Bot size={20} />
+                  <span className="hidden md:inline">AI Tutor</span>
+                </button>
+                <button 
+                  onClick={() => setCurrentView('chat')} 
+                  className={`w-full flex items-center gap-3 p-3 rounded-2xl font-bold text-sm transition-all ${currentView === 'chat' ? 'bg-red-50 text-red-600' : 'text-slate-500 hover:bg-slate-50'}`}
+                >
+                  <Users size={20} />
+                  <span className="hidden md:inline">Classmates</span>
+                </button>
+              </nav>
+            </div>
+
+            <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-2xl flex items-center gap-3">
+              <span className="text-2xl">{user.avatar}</span>
+              <div className="hidden md:block overflow-hidden">
+                <p className="font-extrabold text-xs text-slate-800 truncate">{user.username}</p>
+                <p className="text-[10px] font-bold text-amber-600 flex items-center gap-1">
+                  <Flame size={12} className="fill-amber-500" /> {user.streak} Day Streak
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Content Area */}
+          <main className="flex-1 overflow-y-auto p-4 md:p-8">
+            
+            {/* VIEW 1: COMPLETE CHAPTER ROUTINE */}
+            {currentView === 'home' && (
+              <div className="max-w-6xl mx-auto space-y-6">
+                <div className="flex justify-between items-center bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+                  <div>
+                    <h2 className="text-2xl font-black text-slate-800">Class 7 Curriculum & All Chapters 🇳🇵</h2>
+                    <p className="text-slate-500 text-xs font-semibold mt-1">Select any subject or chapter to open AI Tutor support.</p>
+                  </div>
+                  <div className="bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl flex items-center gap-2">
+                    <Award className="text-amber-600" size={18} />
+                    <span className="text-xs font-black text-amber-700">{user.points} XP</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {EXACT_NEPAL_CURRICULUM.map((item, idx) => (
+                    <div 
+                      key={idx} 
+                      className={`p-5 rounded-3xl border ${item.color} flex flex-col justify-between`}
+                    >
+                      <div>
+                        <div className="flex justify-between items-start mb-3">
+                          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-1 bg-white/70 rounded-lg">
+                            {item.isBreak ? 'BREAK' : `PERIOD ${item.period}`}
+                          </span>
+                          <span className="text-2xl">{item.icon}</span>
+                        </div>
+                        <h3 className="font-extrabold text-slate-800 text-base">{item.name}</h3>
+                        <p className="text-xs font-bold opacity-75 mt-1 flex items-center gap-1">
+                          <Clock size={12} /> {item.time}
+                        </p>
+
+                        {!item.isBreak && (
+                          <div className="mt-4 pt-3 border-t border-black/5 space-y-2">
+                            <p className="text-[11px] font-extrabold text-slate-700 flex items-center gap-1">
+                              <BookOpen size={12} /> All Chapters ({item.chapters.length}):
+                            </p>
+                            <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                              {item.chapters.map((ch, cIdx) => (
+                                <button
+                                  key={cIdx}
+                                  onClick={() => {
+                                    setSelectedSubject(item);
+                                    setSelectedChapter(ch);
+                                    setCurrentView('ai');
+                                  }}
+                                  className="w-full text-left p-2 rounded-xl bg-white/80 hover:bg-white text-xs font-semibold text-slate-800 transition-all flex items-center justify-between border border-black/5"
+                                >
+                                  <span className="truncate">{ch}</span>
+                                  <ChevronRight size={14} className="opacity-50 shrink-0" />
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* VIEW 2: AI TUTOR WITH FULL CHAPTER LIST */}
+            {currentView === 'ai' && (
+              <div className="max-w-4xl mx-auto h-[88vh] flex flex-col bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex flex-wrap gap-3 justify-between items-center">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center font-bold">
+                      <Bot size={22} />
+                    </div>
+                    <div>
+                      <h3 className="font-extrabold text-slate-800 text-sm">Class 7 AI Tutor</h3>
+                      <p className="text-[11px] font-bold text-slate-400">Subject: {selectedSubject.name}</p>
+                    </div>
+                  </div>
+                  
+                  {/* Subject & Chapter Selection Controls */}
+                  <div className="flex gap-2">
+                    <select 
+                      value={selectedSubject.code}
+                      onChange={(e) => {
+                        const sub = EXACT_NEPAL_CURRICULUM.find(s => s.code === e.target.value);
+                        if (sub) {
+                          setSelectedSubject(sub);
+                          if (sub.chapters.length > 0) setSelectedChapter(sub.chapters[0]);
+                        }
+                      }}
+                      className="bg-white border border-slate-200 font-bold text-xs rounded-xl px-3 py-2 text-slate-700 outline-none"
+                    >
+                      {EXACT_NEPAL_CURRICULUM.filter(s => !s.isBreak).map(s => (
+                        <option key={s.code} value={s.code}>{s.name}</option>
+                      ))}
+                    </select>
+
+                    <select 
+                      value={selectedChapter}
+                      onChange={(e) => setSelectedChapter(e.target.value)}
+                      className="bg-white border border-slate-200 font-bold text-xs rounded-xl px-3 py-2 text-slate-700 outline-none max-w-[180px] truncate"
+                    >
+                      {selectedSubject.chapters.map((ch, idx) => (
+                        <option key={idx} value={ch}>{ch}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="p-3 bg-red-50 text-red-700 text-xs font-bold border-b border-red-100 flex items-center gap-2">
+                  <BookOpen size={14} /> Selected Active Chapter: <span className="underline">{selectedChapter}</span>
+                </div>
+
+                <div className="flex-1 p-4 overflow-y-auto space-y-3">
+                  {aiMessages.map((msg, idx) => (
+                    <div key={idx} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                      <div className={`max-w-[80%] p-4 rounded-2xl text-sm font-medium ${msg.sender === 'user' ? 'bg-red-600 text-white rounded-br-none' : 'bg-slate-100 text-slate-800 rounded-bl-none'}`}>
+                        {msg.text}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <form onSubmit={handleSendAiMessage} className="p-4 border-t border-slate-100 flex gap-2">
+                  <input 
+                    type="text" 
+                    value={aiInput}
+                    onChange={(e) => setAiInput(e.target.value)}
+                    placeholder={`Ask AI about ${selectedChapter}...`}
+                    className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-red-500"
+                  />
+                  <button type="submit" className="bg-red-600 hover:bg-red-700 text-white px-5 rounded-xl font-bold flex items-center justify-center transition-all">
+                    <Send size={18} />
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* VIEW 3: PEER CHAT */}
+            {currentView === 'chat' && (
+              <div className="max-w-5xl mx-auto h-[88vh] bg-white rounded-3xl border border-slate-200/80 shadow-xs flex overflow-hidden">
+                <div className="w-64 border-r border-slate-100 bg-slate-50/50 p-4 flex flex-col">
+                  <h3 className="font-extrabold text-xs text-slate-400 uppercase tracking-wider mb-4">Classmates</h3>
+                  <div className="space-y-1">
+                    {INITIAL_CLASSMATES.map(peer => (
+                      <button 
+                        key={peer.id} 
+                        onClick={() => setActivePeer(peer)} 
+                        className={`w-full p-3 rounded-2xl flex items-center gap-3 text-left transition-all ${activePeer.id === peer.id ? 'bg-white shadow-xs font-extrabold text-slate-800' : 'text-slate-500 font-semibold hover:bg-white/60'}`}
+                      >
+                        <span className="text-2xl">{peer.avatar}</span>
+                        <div className="overflow-hidden">
+                          <p className="text-xs truncate">{peer.name}</p>
+                          <span className="text-[10px] text-emerald-600 font-bold">● Online</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex-1 flex flex-col">
+                  <div className="p-4 border-b border-slate-100 flex justify-between items-center">
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl">{activePeer.avatar}</span>
+                      <div>
+                        <h4 className="font-extrabold text-sm text-slate-800">{activePeer.name}</h4>
+                        <p className="text-[11px] font-bold text-slate-400">@{activePeer.username}</p>
+                      </div>
+                    </div>
+                    <button 
+                      onClick={() => setIsVideoCalling(true)} 
+                      className="bg-emerald-50 text-emerald-600 border border-emerald-200 p-2.5 rounded-xl font-bold text-xs flex items-center gap-2 hover:bg-emerald-100 transition-all"
+                    >
+                      <Video size={16} /> Call
+                    </button>
+                  </div>
+
+                  <div className="flex-1 p-4 overflow-y-auto space-y-3">
+                    {(peerMessages[activePeer.id] || []).map((msg, idx) => (
+                      <div key={idx} className={`flex ${msg.sender === 'me' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-[75%] p-3.5 rounded-2xl text-sm font-medium ${msg.sender === 'me' ? 'bg-slate-800 text-white rounded-br-none' : 'bg-slate-100 text-slate-800 rounded-bl-none'}`}>
+                          {msg.text}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <form onSubmit={handleSendPeerMessage} className="p-4 border-t border-slate-100 flex gap-2">
+                    <input 
+                      type="text" 
+                      value={peerInput}
+                      onChange={(e) => setPeerInput(e.target.value)}
+                      placeholder={`Message @${activePeer.username}...`}
+                      className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-slate-800"
+                    />
+                    <button type="submit" className="bg-slate-800 hover:bg-slate-900 text-white px-5 rounded-xl font-bold transition-all">
+                      <Send size={18} />
+                    </button>
+                  </form>
+                </div>
+              </div>
+            )}
+
+          </main>
+
+          {/* VIDEO CALL MODAL */}
+          {isVideoCalling && (
+            <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+              <div className="bg-slate-900 w-full max-w-lg rounded-3xl p-6 text-center text-white border border-slate-800 relative">
+                <button 
+                  onClick={() => setIsVideoCalling(false)} 
+                  className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                >
+                  <X size={20} />
+                </button>
+                <div className="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 border-2 border-emerald-500 animate-pulse">
+                  {activePeer.avatar}
+                </div>
+                <h3 className="font-extrabold text-lg">{activePeer.name}</h3>
+                <p className="text-xs text-slate-400 mt-1 font-semibold">Live Study Room Connected</p>
+                <div className="mt-8 flex justify-center gap-4">
+                  <button 
+                    onClick={() => setIsVideoCalling(false)} 
+                    className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-2xl font-extrabold text-xs flex items-center gap-2"
+                  >
+                    <PhoneOff size={16} /> End Call
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const container = document.getElementById('root');
+    const root = createRoot(container);
+    root.render(<App />);
+  </script>
+</body>
+</html>
